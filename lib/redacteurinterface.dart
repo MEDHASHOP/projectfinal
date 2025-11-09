@@ -14,7 +14,7 @@ class _RedacteurInterfaceState extends State<RedacteurInterface> {
   final _prenomController = TextEditingController();
   final _emailController = TextEditingController();
 
-  late Future<List<Redacteur>> _redacteursFuture;
+  late Future<List<redacteur>> _redacteursFuture;
 
   @override
   void initState() {
@@ -37,7 +37,7 @@ class _RedacteurInterfaceState extends State<RedacteurInterface> {
       return;
     }
 
-    Redacteur nouveau = Redacteur.sansId(
+    redacteur nouveau = redacteur.sansId(
       nom: _nomController.text.trim(),
       prenom: _prenomController.text.trim(),
       email: _emailController.text.trim(),
@@ -54,7 +54,7 @@ class _RedacteurInterfaceState extends State<RedacteurInterface> {
     _refreshRedacteursList();
   }
 
-  void _modifierRedacteur(Redacteur redacteur) async {
+  void _modifierRedacteur(redacteur redacteur) async {
     // Pré-remplir les contrôleurs avec les données du rédacteur
     _nomController.text = redacteur.nom;
     _prenomController.text = redacteur.prenom;
@@ -102,7 +102,8 @@ class _RedacteurInterfaceState extends State<RedacteurInterface> {
 
                 await DatabaseManager.instance.updateRedacteur(redacteur);
                 _refreshRedacteursList();
-                Navigator.of(ctx).pop();
+if (!mounted) return;
+Navigator.of(context).pop(); // ✅ sécurisé
                 // Réinitialiser les champs après modification
                 _nomController.clear();
                 _prenomController.clear();
@@ -116,7 +117,7 @@ class _RedacteurInterfaceState extends State<RedacteurInterface> {
     );
   }
 
-  void _confirmerSuppression(Redacteur redacteur) async {
+  void _confirmerSuppression(redacteur redacteur) async {
     await showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -133,10 +134,10 @@ class _RedacteurInterfaceState extends State<RedacteurInterface> {
             onPressed: () async {
               await DatabaseManager.instance.deleteRedacteur(redacteur.id!);
               _refreshRedacteursList();
-              Navigator.of(ctx).pop();
+if (!mounted) return;
+Navigator.of(context).pop(); // ✅ sécurisé
             },
             child: const Text('Supprimer'),
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
           ),
         ],
       ),
@@ -184,7 +185,7 @@ class _RedacteurInterfaceState extends State<RedacteurInterface> {
           const Divider(),
           // Liste des rédacteurs
           Expanded(
-            child: FutureBuilder<List<Redacteur>>(
+            child: FutureBuilder<List<redacteur>>(
               future: _redacteursFuture,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {

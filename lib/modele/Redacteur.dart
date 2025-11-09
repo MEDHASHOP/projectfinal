@@ -1,13 +1,13 @@
-// lib/modele/redacteur.dart
+//lib/modele/redacteur.dart
 
-class Redacteur {
+class redacteur {
   int? id;
   String nom;
   String prenom;
   String email;
 
   // Constructeur avec ID (pour les objets venant de la BDD)
-  Redacteur.avecId({
+  redacteur.avecId({
     required this.id,
     required this.nom,
     required this.prenom,
@@ -15,7 +15,7 @@ class Redacteur {
   });
 
   // Constructeur sans ID (pour les nouveaux objets)
-  Redacteur.sansId({
+  redacteur.sansId({
     required this.nom,
     required this.prenom,
     required this.email,
@@ -27,8 +27,8 @@ class Redacteur {
   }
 
   // ⬅️ Tu ajoutes CETTE méthode ici ⬅️
-  factory Redacteur.fromMap(Map<String, dynamic> map) {
-    return Redacteur.avecId(
+  factory redacteur.fromMap(Map<String, dynamic> map) {
+    return redacteur.avecId(
       id: map['id'],
       nom: map['nom'],
       prenom: map['prenom'],

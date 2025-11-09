@@ -43,24 +43,24 @@ class DatabaseManager {
   }
 
   // Insérer un rédacteur
-  Future<int> insertRedacteur(Redacteur redacteur) async {
+  Future<int> insertRedacteur(redacteur redacteur) async {
     final db = await database;
     // On utilise toMap() sans l’ID (ou avec id: null), mais SQLite ignore id si AUTOINCREMENT
     return await db.insert(_tableRedacteurs, redacteur.toMap());
   }
 
   // Récupérer tous les rédacteurs
-  Future<List<Redacteur>> getAllRedacteurs() async {
+  Future<List<redacteur>> getAllRedacteurs() async {
     final db = await database;
     final List<Map<String, dynamic>> maps = await db.query(_tableRedacteurs);
 
     return List.generate(maps.length, (i) {
-      return Redacteur.fromMap(maps[i]);
+      return redacteur.fromMap(maps[i]);
     });
   }
 
   // Mettre à jour un rédacteur
-  Future<int> updateRedacteur(Redacteur redacteur) async {
+  Future<int> updateRedacteur(redacteur redacteur) async {
     final db = await database;
     return await db.update(
       _tableRedacteurs,
