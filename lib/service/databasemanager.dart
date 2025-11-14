@@ -1,11 +1,12 @@
+// lib/service/databasemanager.dart
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart' as path;
-import '../modele/redacteur.dart';
+import '../modele/note.dart'; // ← Changement ici
 
 class DatabaseManager {
-  static const String _dbName = 'redacteurs.db';
+  static const String _dbName = 'notes.db'; // ← Changement ici
   static const int _dbVersion = 1;
-  static const String _tableRedacteurs = 'redacteurs';
+  static const String _tableNotes = 'notes'; // ← Changement ici
 
   // Singleton
   DatabaseManager._privateConstructor();
@@ -28,55 +29,58 @@ class DatabaseManager {
       fullPath,
       version: _dbVersion,
       onCreate: (db, version) {
-        return db.execute(
-          '''
-          CREATE TABLE $_tableRedacteurs (
+        return db.execute('''
+          CREATE TABLE $_tableNotes (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            nom TEXT NOT NULL,
-            prenom TEXT NOT NULL,
-            email TEXT NOT NULL
+            titre TEXT NOT NULL,
+            contenu TEXT NOT NULL,
+            date_creation TEXT NOT NULL
           )
-          ''',
-        );
+          ''');
       },
     );
   }
 
-  // Insérer un rédacteur
-  Future<int> insertRedacteur(redacteur redacteur) async {
+  // Insérer une note
+  Future<int> insertNote(Note note) async {
+    // ← Changement ici
     final db = await database;
-    // On utilise toMap() sans l’ID (ou avec id: null), mais SQLite ignore id si AUTOINCREMENT
-    return await db.insert(_tableRedacteurs, redacteur.toMap());
+    return await db.insert(_tableNotes, note.toMap()); // ← Changement ici
   }
 
-  // Récupérer tous les rédacteurs
-  Future<List<redacteur>> getAllRedacteurs() async {
+  // Récupérer toutes les notes
+  Future<List<Note>> getAllNotes() async {
+    // ← Changement ici
     final db = await database;
-    final List<Map<String, dynamic>> maps = await db.query(_tableRedacteurs);
+    final List<Map<String, dynamic>> maps = await db.query(
+      _tableNotes,
+    ); // ← Changement ici
 
     return List.generate(maps.length, (i) {
-      return redacteur.fromMap(maps[i]);
+      return Note.fromMap(maps[i]); // ← Changement ici
     });
   }
 
-  // Mettre à jour un rédacteur
-  Future<int> updateRedacteur(redacteur redacteur) async {
+  // Mettre à jour une note
+  Future<int> updateNote(Note note) async {
+    // ← Changement ici
     final db = await database;
     return await db.update(
-      _tableRedacteurs,
-      redacteur.toMap(),
-      where: 'id = ?',
-      whereArgs: [redacteur.id],
+      _tableNotes, // ← Changement ici
+      note.toMap(), // ← Changement ici
+      where: 'id = ?', // ← Changement ici
+      whereArgs: [note.id], // ← Changement ici
     );
   }
 
-  // Supprimer un rédacteur
-  Future<int> deleteRedacteur(int id) async {
+  // Supprimer une note
+  Future<int> deleteNote(int id) async {
+    // ← Changement ici
     final db = await database;
     return await db.delete(
-      _tableRedacteurs,
-      where: 'id = ?',
-      whereArgs: [id],
+      _tableNotes, // ← Changement ici
+      where: 'id = ?', // ← Changement ici
+      whereArgs: [id], // ← Changement ici
     );
   }
 }
